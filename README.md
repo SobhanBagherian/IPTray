@@ -1,6 +1,6 @@
 <div align="center">
 
-  <img src="assets/banner.png" alt="IPTray Banner" width="100%"/>
+  <a href="#-quick-overview"><img src="assets/banner.png" alt="IPTray Banner" width="100%"/></a>
 
   <br/>
   <br/>
@@ -9,10 +9,10 @@
     <a href="https://github.com/SobhanBagherian/IPTray"><img src="assets/badges/repo.png" height="20" alt="SobhanBagherian/IPTray"/></a>
     <a href="https://github.com/SobhanBagherian/IPTray/stargazers"><img src="https://badgen.net/github/stars/SobhanBagherian/IPTray?icon=github&color=00bcd4" height="20" alt="Stars"/></a>
     <a href="https://github.com/SobhanBagherian/IPTray/network/members"><img src="https://badgen.net/github/forks/SobhanBagherian/IPTray?icon=github&color=00bcd4" height="20" alt="Forks"/></a>
-    <img src="assets/badges/python.png" height="20" alt="Python 3.x"/>
-    <img src="assets/badges/gtk.png" height="20" alt="GTK 3.0"/>
-    <img src="assets/badges/linux.png" height="20" alt="Platform Linux"/>
-    <img src="assets/badges/license.png" height="20" alt="License MIT"/>
+    <a href="https://www.python.org/"><img src="assets/badges/python.png" height="20" alt="Python 3.x"/></a>
+    <a href="https://www.gtk.org/"><img src="assets/badges/gtk.png" height="20" alt="GTK 3.0"/></a>
+    <a href="#gear-installation-from-scratch"><img src="assets/badges/linux.png" height="20" alt="Platform Linux"/></a>
+    <a href="LICENSE"><img src="assets/badges/license.png" height="20" alt="License MIT"/></a>
   </p>
 
   <p align="center">
