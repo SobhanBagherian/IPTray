@@ -1,0 +1,9 @@
+# Local user configuration
+iptray.json
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/

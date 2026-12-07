@@ -1,97 +1,204 @@
-# 🌐 IPTray
+<div align="center">
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.x](https://img.shields.io/badge/python-3.x-blue.svg)](https://www.python.org/)
-[![GTK3](https://img.shields.io/badge/GTK-3.0-green.svg)](https://www.gtk.org/)
+  <img src="assets/banner.svg" alt="IPTray Banner" width="100%"/>
 
-> A clean, minimalist, and lightweight system tray application for Linux. Designed to help developers and advanced users monitor their real and proxied IP addresses, perform network diagnostics, and manage proxy states directly from the desktop panel.
+  <br/>
+  <br/>
 
-<!-- 📸 Uncomment the line below to add a screenshot of your app -->
-<!-- ![IPTray Screenshot](path/to/your/image.png) -->
+  <p align="center">
+    <a href="https://github.com/SobhanBagherian/IPTray"><img src="https://img.shields.io/static/v1?label=SobhanBagherian&message=IPTray&color=00bcd4&logo=github"/></a>
+    <a href="https://github.com/SobhanBagherian/IPTray"><img src="https://img.shields.io/github/stars/SobhanBagherian/IPTray?style=social"/></a>
+    <a href="https://github.com/SobhanBagherian/IPTray"><img src="https://img.shields.io/github/forks/SobhanBagherian/IPTray?style=social"/></a>
+    <img src="https://img.shields.io/badge/Python-3.x-00bcd4?logo=python&logoColor=black"/>
+    <img src="https://img.shields.io/badge/GTK-3.0-00bcd4?logo=gtk&logoColor=black"/>
+    <img src="https://img.shields.io/badge/Platform-Linux-00bcd4?logo=linux&logoColor=black"/>
+    <img src="https://img.shields.io/badge/license-MIT-00bcd4"/>
+  </p>
 
----
+  <p align="center">
+    <a href="https://github.com/SobhanBagherian"><img src="https://img.shields.io/badge/GitHub-00bcd4?logo=github&logoColor=black"/></a>
+    <a href="mailto:sobhanbagherian01@gmail.com"><img src="https://img.shields.io/badge/Email-00bcd4?logo=gmail&logoColor=black"/></a>
+  </p>
 
-## ✨ Features
+</div>
 
-- **Dual IP Monitoring:** Instantly view your Real IP and Proxy IP (if enabled).
-- **Local IP Detection:** Displays your machine's primary local network IP address.
-- **Smart Proxy Toggle:** Enable or disable proxy monitoring with a simple UI switch. If disabled, proxy menus are hidden for a cleaner interface.
-- **Adjustable Auto-Refresh:** Set custom intervals (1 to 60 minutes) for automatic background IP checking, or update manually using the "Refresh Now" button.
-- **Advanced Network Lookup:** Built-in tool to resolve Domains (DNS/NS) and lookup IP geolocation/ASN data.
-- **Ping Test Utility:** Native GUI wrapper for testing network latency without opening a terminal.
-- **Desktop Notifications:** Get real-time alerts when your proxy disconnects or your IP address changes.
-- **Copy to Clipboard:** One-click copy for any IP address.
-- **Native GTK Integration:** Uses system default icons and HeaderBars for a seamless native look (perfect for GNOME, Hyprland, XFCE, etc.).
-- **Portable Configuration:** Keeps settings locally in the exact same directory as the script.
+## 📖 Quick Overview
 
----
+A clean, minimalist, and lightweight **Linux System Tray** application built with Python & GTK3 (`AyatanaAppIndicator3`). Monitor your **Real**, **Proxied**, and **Local** IP addresses directly from your top bar, run **DNS/ASN lookups** and **Ping tests**, and get instant desktop notifications whenever your proxy IP changes or drops.
 
-## 🛠 Prerequisites
+<div>&nbsp;</div>
 
-IPTray is built with Python 3 and GTK 3. You need to install the required `gi` bindings for your system.
+<h2>🛠 Functionality Status and Reliability</h2>
 
-**For Ubuntu / Debian-based distributions:**
+<table>
+  <thead>
+    <tr>
+      <th>Feature</th>
+      <th>Status</th>
+      <th>Reliability</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Real &amp; Local IP Monitor</strong></td>
+      <td>Stable</td>
+      <td>High</td>
+      <td>Displays primary LAN IP and public direct IP with City, Country, ISP, and ASN details.</td>
+    </tr>
+    <tr>
+      <td><strong>Proxy IP Monitor</strong></td>
+      <td>Stable</td>
+      <td>High</td>
+      <td>Optional toggleable proxy check (HTTP/HTTPS) with live tray error icon and IP-change / disconnect alerts.</td>
+    </tr>
+    <tr>
+      <td><strong>Network Lookup</strong></td>
+      <td>Stable</td>
+      <td>High</td>
+      <td>Resolves domains (DNS + aliases) and fetches geolocation, ISP, organization, ASN, and coordinates.</td>
+    </tr>
+    <tr>
+      <td><strong>Ping Test Utility</strong></td>
+      <td>Stable</td>
+      <td>High</td>
+      <td>Native GTK3 wrapper streaming <code>ping -c 4</code> output live without opening a terminal.</td>
+    </tr>
+    <tr>
+      <td><strong>Desktop Notifications</strong></td>
+      <td>Stable</td>
+      <td>High</td>
+      <td>Real-time <code>libnotify</code> alerts on proxy IP change, proxy disconnect, clipboard copy, and settings updates.</td>
+    </tr>
+    <tr>
+      <td><strong>Portable Config</strong></td>
+      <td>Stable</td>
+      <td>High</td>
+      <td>Persists display mode, proxy settings, and refresh interval in <code>iptray.json</code> beside the script.</td>
+    </tr>
+  </tbody>
+</table>
+
+> [!NOTE]
+> - **GNOME Desktop Users**: GNOME hides legacy system tray icons by default. Make sure the **AppIndicator and KStatusNotifierItem Support** extension is enabled if the tray icon does not appear in your top bar.
+> - **Proxy Format**: Enter proxy addresses with scheme, e.g. `http://127.0.0.1:10808` (default).
+> - **Geolocation API**: IP metadata is queried via `ip-api.com` (`HTTP`). High-frequency manual refreshes may be rate-limited by the public API.
+
+<div>&nbsp;</div>
+
+<!-- About the Project -->
+## :star2: About the Project
+**IPTray** (`v1.1.0`) is designed for developers, network engineers, and privacy-conscious Linux users who constantly switch VPNs or local proxies and want immediate visibility without cluttering their workflow. It blends natively into GNOME, XFCE, Hyprland/Waybar, and KDE panels using system icons and GTK3 HeaderBars.
+
+<!-- Features -->
+### 🎯 Features
+
+- **Dual IP Monitoring** - Instantly inspect your **Real IP** and **Proxy IP** side-by-side with full City, Country, ISP, and ASN submenus.
+- **Local IP Detection** - Automatically detects your machine's primary LAN IP address with one-click clipboard copy.
+- **Smart Proxy Toggle** - Enable or disable proxy monitoring cleanly from Settings; proxy menus hide automatically when disabled.
+- **Panel Display Modes** - Switch tray appearance between **Icon Only**, **Show Real IP**, or **Show Proxy IP**.
+- **Adjustable Auto-Refresh** - Background polling interval configurable from `1` to `60` minutes, plus instant **Refresh Now**.
+- **Built-in Network Lookup** - Query any IP or domain for DNS records, aliases, ISP, organization, ASN, and coordinates.
+- **Native Ping Test** - Built-in GUI latency tester (`ping -c 4`) with live streaming output.
+- **Desktop Alerts & One-Click Copy** - Instant `libnotify` notifications on proxy changes, disconnects, and clipboard copies.
+- **Portable Configuration** - Stores all preferences in `iptray.json` inside the application directory.
+
+<div>&nbsp;</div>
+
+<!-- Installation -->
+## :gear: Installation (From Scratch)
+
+IPTray uses **Python 3** and system **GTK3 / PyGObject** bindings (`gi`).
+
+### 1. Install System Dependencies
+
+- **Ubuntu / Debian:**
+  ```bash
+  sudo apt update
+  sudo apt install -y git python3 python3-gi gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1 gir1.2-notify-0.7
+  ```
+
+- **Arch Linux / Manjaro:**
+  ```bash
+  sudo pacman -S git python-gobject gtk3 libappindicator-gtk3 libnotify
+  ```
+
+### 2. Clone & Run
+
 ```bash
-sudo apt update
-sudo apt install python3-gi gir1.2-gtk-3.0 gir1.2-ayatanaappindicator3-0.1 gir1.2-notify-0.7
-```
-
-**For Arch Linux / Manjaro:**
-```bash
-sudo pacman -S python-gobject gtk3 libappindicator-gtk3 libnotify
-```
-
----
-
-## 🚀 Installation & Usage
-
-1. Clone the repository to your local machine:
-```bash
-git clone [https://github.com/SobhanBagherian/IPTray.git](https://github.com/SobhanBagherian/IPTray.git)
+git clone https://github.com/SobhanBagherian/IPTray.git
 cd IPTray
-```
-
-2. Run the application:
-```bash
 python3 iptray.py
 ```
 
----
+<div>&nbsp;</div>
 
-## 🔄 Autostart (Run on Boot)
+<!-- Autostart -->
+## :arrows_counterclockwise: Autostart on Boot
 
-To make IPTray run automatically every time you log in, you can create a `.desktop` entry in your autostart directory.
+To launch IPTray automatically when you log into your desktop session:
 
-1. Create a new file named `iptray.desktop` in `~/.config/autostart/`:
-```bash
-nano ~/.config/autostart/iptray.desktop
-```
+1. Create `~/.config/autostart/iptray.desktop`:
+   ```bash
+   mkdir -p ~/.config/autostart
+   nano ~/.config/autostart/iptray.desktop
+   ```
 
-2. Paste the following configuration. **(Make sure to replace `/path/to/IPTray` with the actual path where you cloned the repository)**:
-```ini
-[Desktop Entry]
-Type=Application
-Name=IPTray
-Comment=Show real and proxied IP in the system tray
-Exec=/usr/bin/python3 /path/to/IPTray/iptray.py
-Path=/path/to/IPTray
-Terminal=false
-StartupNotify=false
-X-GNOME-Autostart-enabled=true
-```
+2. Paste the following (replace `/path/to/IPTray` with your actual clone directory):
+   ```ini
+   [Desktop Entry]
+   Type=Application
+   Name=IPTray
+   Comment=Show real and proxied IP in the system tray
+   Exec=/usr/bin/python3 /path/to/IPTray/iptray.py
+   Path=/path/to/IPTray
+   Terminal=false
+   StartupNotify=false
+   X-GNOME-Autostart-enabled=true
+   ```
 
----
+<div>&nbsp;</div>
 
-## ⚙️ Configuration
+<!-- Configuration -->
+## :page_facing_up: Configuration (`iptray.json`)
 
-Your settings, including the proxy URL, visibility toggles, and auto-refresh intervals, are automatically saved as `iptray.json` directly within the application folder, making it fully portable.
+Preferences are stored automatically in `iptray.json` in the same folder as `iptray.py`:
 
----
+<table>
+  <thead>
+    <tr>
+      <th>Key</th>
+      <th>Default</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>display_mode</code></td><td><code>"icon"</code></td><td>Tray label mode: <code>"icon"</code>, <code>"direct"</code>, or <code>"proxied"</code></td></tr>
+    <tr><td><code>use_proxy</code></td><td><code>false</code></td><td>Enable or disable proxy IP monitoring &amp; menu visibility</td></tr>
+    <tr><td><code>proxy</code></td><td><code>"http://127.0.0.1:10808"</code></td><td>HTTP/HTTPS proxy URL used for proxied IP lookups</td></tr>
+    <tr><td><code>refresh_interval</code></td><td><code>1</code></td><td>Background auto-refresh interval in minutes (<code>1</code>–<code>60</code>)</td></tr>
+  </tbody>
+</table>
 
-## 👤 Author
+<div>&nbsp;</div>
 
-Developed and maintained by **[Sobhan Bagherian](https://github.com/SobhanBagherian)**.
+<!-- License -->
+## :warning: License
 
-## 📄 License
+Distributed under the MIT License. See [LICENSE](LICENSE) for more information.
 
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+<!-- Contact -->
+## :handshake: Contact
+
+Sobhan Bagherian - `sobhanbagherian01@gmail.com`
+
+Project Link: [https://github.com/SobhanBagherian/IPTray](https://github.com/SobhanBagherian/IPTray)
+
+<!-- Acknowledgments -->
+## :gem: Acknowledgements
+
+**Libraries and APIs used in IPTray:**
+- [PyGObject (GTK 3)](https://pygobject.gnome.org/) - Python bindings for GTK3, GLib, and Pango
+- [AyatanaAppIndicator3](https://github.com/AyatanaIndicators/libayatana-appindicator) - Modern Linux application indicator tray support
+- [libnotify](https://gitlab.gnome.org/GNOME/libnotify) - Native desktop notifications
+- [ip-api.com](https://ip-api.com/) - Public IP geolocation, ISP, and ASN lookup API
