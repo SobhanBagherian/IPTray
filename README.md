@@ -1,23 +1,23 @@
 <div align="center">
 
-  <img src="assets/banner.svg" alt="IPTray Banner" width="100%"/>
+  <img src="assets/banner.png" alt="IPTray Banner" width="100%"/>
 
   <br/>
   <br/>
 
   <p align="center">
-    <a href="https://github.com/SobhanBagherian/IPTray"><img src="https://img.shields.io/static/v1?label=SobhanBagherian&message=IPTray&color=00bcd4&logo=github"/></a>
-    <a href="https://github.com/SobhanBagherian/IPTray"><img src="https://img.shields.io/github/stars/SobhanBagherian/IPTray?style=social"/></a>
-    <a href="https://github.com/SobhanBagherian/IPTray"><img src="https://img.shields.io/github/forks/SobhanBagherian/IPTray?style=social"/></a>
-    <img src="https://img.shields.io/badge/Python-3.x-00bcd4?logo=python&logoColor=black"/>
-    <img src="https://img.shields.io/badge/GTK-3.0-00bcd4?logo=gtk&logoColor=black"/>
-    <img src="https://img.shields.io/badge/Platform-Linux-00bcd4?logo=linux&logoColor=black"/>
-    <img src="https://img.shields.io/badge/license-MIT-00bcd4"/>
+    <a href="https://github.com/SobhanBagherian/IPTray"><img src="assets/badges/repo.png" height="20" alt="SobhanBagherian/IPTray"/></a>
+    <a href="https://github.com/SobhanBagherian/IPTray/stargazers"><img src="https://badgen.net/github/stars/SobhanBagherian/IPTray?icon=github&color=00bcd4" height="20" alt="Stars"/></a>
+    <a href="https://github.com/SobhanBagherian/IPTray/network/members"><img src="https://badgen.net/github/forks/SobhanBagherian/IPTray?icon=github&color=00bcd4" height="20" alt="Forks"/></a>
+    <img src="assets/badges/python.png" height="20" alt="Python 3.x"/>
+    <img src="assets/badges/gtk.png" height="20" alt="GTK 3.0"/>
+    <img src="assets/badges/linux.png" height="20" alt="Platform Linux"/>
+    <img src="assets/badges/license.png" height="20" alt="License MIT"/>
   </p>
 
   <p align="center">
-    <a href="https://github.com/SobhanBagherian"><img src="https://img.shields.io/badge/GitHub-00bcd4?logo=github&logoColor=black"/></a>
-    <a href="mailto:sobhanbagherian01@gmail.com"><img src="https://img.shields.io/badge/Email-00bcd4?logo=gmail&logoColor=black"/></a>
+    <a href="https://github.com/SobhanBagherian"><img src="assets/badges/github.png" height="20" alt="GitHub"/></a>
+    <a href="mailto:sobhanbagherian01@gmail.com"><img src="assets/badges/email.png" height="20" alt="Email"/></a>
   </p>
 
 </div>
